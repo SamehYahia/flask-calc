@@ -1,5 +1,5 @@
 # 1. القاعدة الأساسية (The Base)
-FROM python:3.9-slim
+FROM python:3.11-slim
 
 # 2. تحسين أداء Python جوه الـ Container
 ENV PYTHONDONTWRITEBYTECODE 1
