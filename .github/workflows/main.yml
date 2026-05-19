@@ -1,0 +1,31 @@
+name: Simple CI Experiment
+
+# الـ Event اللي بيشغل الـ Pipeline
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  # اسم الـ Job
+  run-checks:
+    # الـ OS اللي هيشتغل عليه الـ Runner
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 1. سحب الكود للـ Runner
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. إعداد الـ Python (تجربة)
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # 3. تشغيل أوامر الـ Shell للتأكد إن كل حاجة تمام
+      - name: Run Health Check
+        run: |
+          echo "Pipeline is running by: ${{ github.actor }}"
+          python --version
+          echo "Environment is ready for deployment!"
